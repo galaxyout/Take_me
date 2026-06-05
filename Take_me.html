@@ -1,0 +1,347 @@
+<!DOCTYPE html> <html lang="id"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>take_me | Galaxy Out</title> <style> @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+    /* ============================================
+       RESET
+       ============================================ */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    body {
+        background: #000;
+        min-height: 100vh;
+    }
+    /* ============================================
+       LAYAR 1: HOME (PIXEL GAME)
+       ============================================ */
+    #home-screen {
+        display: none;
+        min-height: 100vh;
+        background: #1a1a2e;
+        padding: 20px;
+        text-align: center;
+        position: relative;
+    }
+    #home-screen.active {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+    #home-screen::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background-image: 
+            linear-gradient(45deg, #252545 25%, transparent 25%),
+            linear-gradient(-45deg, #252545 25%, transparent 25%),
+            linear-gradient(45deg, transparent 75%, #252545 75%),
+            linear-gradient(-45deg, transparent 75%, #252545 75%);
+        background-size: 20px 20px;
+        background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+        opacity: 0.5;
+        z-index: 0;
+    }
+    .game-container {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 400px;
+    }
+    .game-title {
+        font-family: 'Press Start 2P', cursive, sans-serif;
+        font-size: 36px;
+        color: #fff;
+        text-shadow: 
+            4px 4px 0 #c0392b,
+            8px 8px 0 #000;
+        margin-bottom: 5px;
+        letter-spacing: 2px;
+    }
+    .game-author {
+        font-family: 'Press Start 2P', cursive, sans-serif;
+        font-size: 10px;
+        color: #f1c40f;
+        text-shadow: 2px 2px 0 #000;
+        margin-bottom: 40px;
+    }
+    .game-intro {
+        font-family: 'Press Start 2P', cursive, sans-serif;
+        font-size: 10px;
+        color: #ecf0f1;
+        margin: 30px 0;
+        line-height: 1.8;
+    }
+    .pixel-btn {
+        display: block;
+        width: 100%;
+        padding: 20px 10px;
+        margin: 15px 0;
+        font-family: 'Press Start 2P', cursive, sans-serif;
+        font-size: 12px;
+        color: #fff;
+        background: #34495e;
+        border: none;
+        cursor: pointer;
+        position: relative;
+        text-decoration: none;
+        box-shadow: 
+            inset -4px -4px 0px 0px #1a252f,
+            inset 4px 4px 0px 0px #5d6d7e;
+    }
+    .pixel-btn:hover {
+        background: #4a69bd;
+        box-shadow: 
+            inset -4px -4px 0px 0px #2e3192,
+            inset 4px 4px 0px 0px #8e44ad;
+    }
+    .pixel-btn:active {
+        box-shadow: 
+            inset 4px 4px 0px 0px #1a252f,
+            inset -4px -4px 0px 0px #5d6d7e;
+        transform: translate(2px, 2px);
+    }
+    .pixel-btn.support-btn {
+        background: #8e44ad;
+        color: #f1c40f;
+    }
+    .pixel-btn.support-btn:hover {
+        background: #c0392b;
+        color: #fff;
+    }
+    .pixel-btn.scoreboard-btn {
+        background: #27ae60;
+        color: #fff;
+    }
+    .pixel-btn.scoreboard-btn:hover {
+        background: #2ecc71;
+        color: #000;
+    }
+    .game-footer {
+        margin-top: 40px;
+    }
+    .yt-link {
+        font-family: 'Press Start 2P', cursive, sans-serif;
+        font-size: 8px;
+        color: #e74c3c;
+        text-decoration: underline;
+    }
+    /* ============================================
+       LAYAR 2: SCOREBOARD (CODE)
+       ============================================ */
+    #scoreboard-screen {
+        display: none;
+        min-height: 100vh;
+        background: #0d0d0d;
+        padding: 15px;
+        font-family: 'Courier New', monospace;
+    }
+    #scoreboard-screen.active {
+        display: block;
+    }
+    .code-header {
+        background: #1a1a1a;
+        padding: 12px;
+        border-bottom: 3px solid #00ff00;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+    .code-title {
+        color: #00ff00;
+        font-size: 14px;
+        font-weight: bold;
+    }
+    .code-back {
+        background: #222;
+        color: #00ff00;
+        border: 2px solid #00ff00;
+        padding: 8px 15px;
+        cursor: pointer;
+        font-family: 'Courier New', monospace;
+        font-weight: bold;
+        text-decoration: none;
+        font-size: 12px;
+    }
+    .code-back:hover {
+        background: #00ff00;
+        color: #000;
+    }
+    .code-section {
+        background: #0a0a0a;
+        border: 1px solid #333;
+        margin-bottom: 12px;
+        padding: 12px;
+    }
+    .code-label {
+        color: #ff00ff;
+        font-size: 12px;
+        margin-bottom: 8px;
+        font-weight: bold;
+    }
+    .code-top-row {
+        display: flex;
+        justify-content: flex-end;
+        margin-bottom: 8px;
+    }
+    .copy-btn {
+        background: #003300;
+        color: #00ff00;
+        border: 1px solid #00ff00;
+        padding: 5px 12px;
+        cursor: pointer;
+        font-family: 'Courier New', monospace;
+        font-size: 10px;
+    }
+    .copy-btn:hover {
+        background: #00ff00;
+        color: #000;
+    }
+    .copy-btn:active {
+        background: #ffff00;
+        color: #000;
+    }
+    .code-command {
+        background: #000;
+        color: #00ff00;
+        padding: 10px;
+        font-size: 11px;
+        white-space: pre-wrap;
+        word-break: break-all;
+        border-left: 3px solid #00ff00;
+        line-height: 1.5;
+    }
+    /* ============================================
+       RESPONSIVE
+       ============================================ */
+    @media (max-width: 500px) {
+        .game-title { font-size: 28px; }
+        .pixel-btn { font-size: 10px; padding: 18px 10px; }
+    }
+</style>
+</head> <body>
+<!-- ============================================
+     LAYAR 1: HOME (PIXEL GAME)
+     ============================================ -->
+<div id="home-screen" class="active">
+    <div class="game-container">
+        <h1 class="game-title">take_me</h1>
+        <p class="game-author">by : Galaxy Out</p>
+        
+        <p class="game-intro">
+            ▼ SELECT MODE ▼
+        </p>
+        <a href="https://sociabuzz.com/galaxy_out/support" target="_blank" class="pixel-btn support-btn">
+            ⚡ SUPPORT
+        </a>
+        <button onclick="goToScoreboard()" class="pixel-btn scoreboard-btn">
+            🎮 SCOREBOARD
+        </button>
+        <div class="game-footer">
+            <a href="https://www.youtube.com/@GalaxyOut_YT" target="_blank" class="yt-link">
+                ▶ YOUTUBE
+            </a>
+        </div>
+    </div>
+</div>
+<!-- ============================================
+     LAYAR 2: SCOREBOARD (CODE)
+     ============================================ -->
+<div id="scoreboard-screen">
+    <div class="code-header">
+        <span class="code-title">root@scoreboard:~$</span>
+        <a href="#" onclick="goToHome()" class="code-back">⬅ HOME</a>
+    </div>
+    <!-- Setup Object -->
+    <div class="code-section">
+        <div class="code-label">// SETUP OBJECTIVES</div>
+        <div class="code-top-row">
+            <button onclick="copyText('cmd1')" class="copy-btn">[ SALIN ]</button>
+        </div>
+        <div id="cmd1" class="code-command">/Scoreboard objectives add money dummy
+/Scoreboard objectives add bank dummy
+/Scoreboard objectives add online dummy
+/Scoreboard objectives add ping dummy
+/Scoreboard objectives add days dummy</div>
+</div>
+
+    <!-- Setup Command -->
+    <div class="code-section">
+        <div class="code-label">// SETUP COMMAND</div>
+        <div class="code-top-row">
+            <button onclick="copyText('cmd2')" class="copy-btn">[ SALIN ]</button>
+        </div>
+        <div id="cmd2" class="code-command">/Gamerule commandblockoutput false
+/Give @p command_block</div>
+</div>
+
+    <!-- Money & Bank -->
+    <div class="code-section">
+        <div class="code-label">// MONEY & BANK</div>
+        <div class="code-top-row">
+            <button onclick="copyText('cmd3')" class="copy-btn">[ SALIN ]</button>
+        </div>
+        <div id="cmd3" class="code-command">/Scoreboard players add @p money [angka]
+/Scoreboard players add @p bank [angka]</div>
+</div>
+
+    <!-- Ping -->
+    <div class="code-section">
+        <div class="code-label">// PING</div>
+        <div class="code-top-row">
+            <button onclick="copyText('cmd4')" class="copy-btn">[ SALIN ]</button>
+        </div>
+        <div id="cmd4" class="code-command">/Scoreboard players random @a ping 1 999
+Repeat | Always Active
+Tick 100 = 5 detik</div>
+</div>
+
+    <!-- Online -->
+    <div class="code-section">
+        <div class="code-label">// ONLINE</div>
+        <div class="code-top-row">
+            <button onclick="copyText('cmd5')" class="copy-btn">[ SALIN ]</button>
+        </div>
+        <div id="cmd5" class="code-command">/Scoreboard players set @a online 0
+Repeat | Always Active
+
+/Scoreboard players add @a online 1
+Chain | Always Active</div>
+</div>
+
+    <!-- Days -->
+    <div class="code-section">
+        <div class="code-label">// DAYS</div>
+        <div class="code-top-row">
+            <button onclick="copyText('cmd6')" class="copy-btn">[ SALIN ]</button>
+        </div>
+        <div id="cmd6" class="code-command">/Scoreboard players add @a days 1
+Jangan di ubah</div>
+    </div>
+    <br>
+    <a href="#" onclick="goToHome()" class="code-back" style="display: block; text-align: center;">
+        ⬅ KEMBALI KE HOME
+    </a>
+</div>
+<script>
+    function goToScoreboard() {
+        document.getElementById('home-screen').classList.remove('active');
+        document.getElementById('scoreboard-screen').classList.add('active');
+        window.scrollTo(0, 0);
+    }
+    function goToHome() {
+        document.getElementById('scoreboard-screen').classList.remove('active');
+        document.getElementById('home-screen').classList.add('active');
+        window.scrollTo(0, 0);
+    }
+    function copyText(id) {
+        var text = document.getElementById(id).innerText;
+        navigator.clipboard.writeText(text).then(function() {
+            alert("☑ Disalin ke keyboard!");
+        }, function(err) {
+            alert("✘ Gagal menyalin!");
+        });
+    }
+</script>
+</body> </html>
